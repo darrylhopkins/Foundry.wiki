@@ -1,5 +1,7 @@
-An organization always has at least one location, and it can have multiple. If you are adding or updating users, you should provide the user's **Location** defined for the request. *(Note: When you load an new instance of the API, a list of valid Locations will already be updated in the backend.)*
-### Getting your organization's location
+An organization usually has at least one location, and it can have multiple. Note that in certain lines of businesses (like financial education), locations are not used.
+
+If you are adding or updating users, you should provide the user's **Location** defined for the request. *(Note: When you load an new instance of the API, a list of valid Locations will already be updated in the backend.)*
+### Getting your organization's locations
 If you want to work with locations or add locations to your users, you should retrieve all locations so you have a valid list to work with.
 #### Getting all locations
 ```c#
