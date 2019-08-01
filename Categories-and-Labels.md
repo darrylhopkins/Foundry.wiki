@@ -1,4 +1,4 @@
-Categories and Labels are ways you can group users of your organization. One organization can have multiple categories, and each category can have multiple labels. A single user can only have one label associated to them.
+Categories and Labels are ways you can group users of your organization. One organization can have multiple categories, and each category can have multiple labels. A single user can only have one label associated to each category.
 
 ### Working with categories
 Start by creating a new category you want to add to your organization. To create a category, all you need to do is assign a name.
@@ -8,7 +8,7 @@ Category newCategory = new Category
     Name = "New Category"
 };
 ```
-Once you have the category, you can add it to your organization. Assign the original object to the return value of the add function to update it with it's CategoryId.
+Once you have the category, you can add it to your organization. Assign the original object to the return value of the add function to update it with its CategoryId.
 ```c#
 newCategory = foundry.AddCategory(newCategory);
 ```
