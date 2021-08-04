@@ -83,7 +83,6 @@ foundry.BulkAssignLabels(users, label); // You can assign this to List<string> r
 ### Getting a User’s Label(s)
 In order to access a user’s label, we must first retrieve the user (you can do this in a variety of ways). After calling your desired user, instantiate a new list that takes in the Label class, and set it equal to user.Labels. Using an enhanced for-loop, you can loop through the list to retrieve each label of a user.
 ```c#
-API foundry = new API(accountSid: client_id, secretKey: client_secret, BaseUrl: endpoint);
 var user = foundry.GetUserById("4f722024-35d0-4e4b-b439-2304288c3740");
             List<Label> label = user.Labels;
             foreach(Label l in label)
@@ -93,4 +92,32 @@ var user = foundry.GetUserById("4f722024-35d0-4e4b-b439-2304288c3740");
                 Console.WriteLine("Category ID: " + l.CategoryId);
                 Console.WriteLine("Category Name: " +l.CategoryName);
             }
+```
+### Setting a User’s Label(s)
+When adding a user...
+
+First, create a new user setting information such as their first name, last name, email, and student id. To add a label to a user, call the AddingLabelToUser() method. If a valid label is called, it will be added to the user. If an invalid label is called, it will return null. 
+
 ```c#
+string keyId = "934478525";
+var user = new User()
+{
+     Email = "testExample@gmail.com",
+     FirstName = "Fake",
+     LastName = "User",
+     SingleSignOnId = keyId,
+     StudentId = keyId
+};
+Label newLabel = foundry.getLabelByID("203431");
+user.Labels.Add(newLabel);
+```
+When modifying an already created user…
+
+Call the user, using whatever method you’d like. Create a new label using the getLabelByID(), and add that label to the user’s Labels list. To add this label, you must update the user. 
+```c#
+var user = foundry.GetUserById("5fc4a121-126d-4339-b457-8607bf9bb648");
+            Label newLabel = foundry.getLabelByID("238133");
+            user.Labels.Add(newLabel);
+            var update = foundry.UpdateUser(user);
+```
+
