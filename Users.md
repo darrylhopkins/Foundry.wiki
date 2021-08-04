@@ -81,3 +81,12 @@ myUsers = foundry.GetUsersBySearch(search);
 foundry.UpdateUser(user);
 ```
 When updating a user it's important to note that you cannot remove any of the required fields (i.e. there must be a name, email, and at least one UserRole), but you can still update them.
+
+### Getting the Users’ Progress
+
+First, initialize a DateTime object to a specific date (you will see all users’ progress from that date) Call the getUserProgress() method on your API object, using the DateTime struct and desired scroll size (int) as the arguments.
+```c#
+DateTime d = new DateTime(2018, 5, 29);
+var progress = foundry.GetUserProgress(d, 10);
+```
+ 
