@@ -80,3 +80,6 @@ And finally, we can use the bulk add feature to add the label to all users at on
 ```c#
 foundry.BulkAssignLabels(users, label); // You can assign this to List<string> responses, and read out the responses of each batch that was added.
 ```
+### Getting a User’s Label(s)
+In order to access a user’s label, we must first retrieve the user (you can do this in a variety of ways). After calling your desired user, instantiate a new list that takes in the Label class, and set it equal to user.Labels. Using an enhanced for-loop, you can loop through the list to retrieve each label of a user.
+
