@@ -29,8 +29,7 @@ Location NewLocation = new Location
     County = "Montgomery County",
     State = "MD",
     PostalCode = "20347",
-    Country = "United States",
-    CreatedAt = DateTime.Now
+    Country = "United States"
 };
 ```
 ### Adding a location to your organization 
