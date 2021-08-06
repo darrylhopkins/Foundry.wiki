@@ -24,7 +24,7 @@ catch(Exception ex)
    // Catch a generic .net exception in the unusual case that the SDK itself throws an unhanded exception
 }
 ```
-In general, when the API responds with a `4XX` or `5XX` status, then the SDK will respond by throwing a `FoundryException`.
+In general, when the API responds with a `4XX` or `5XX` status code, then the SDK will respond to your call by throwing a `FoundryException`.
 
 ## Properties
 
