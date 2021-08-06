@@ -9,25 +9,43 @@ User user = new User
     Email = "flast@everfi.com"
 };
 ```
-We have defined a UserType as it's own class, holding a user's UserRole, in order to make it easier to interact with them throughout the API. Here is an example of a **Faculty/Staff Learner** who is a **Nonsupervisor**.
+We have defined a UserType as its own class, holding a user's UserRole, in order to make it easier to interact with them throughout the API. Here is an example of a **Faculty/Staff Learner** who is a **Nonsupervisor**.
 ```c#
 user.UserTypes.Add(new UserType(UserRole.FacStaffNonSupervisor));
 
 // All possible UserRoles: UndergraduateHE, GraduateHE, NonTraditionalHE, GreekHE, HEAdmin, FacStaffSupervisor, FacStaffNonSupervisor, FacStaffAdmin, CodeConductSupervisor, CodeConductNonSupervisor, CodeConductAdmin, AdultFinancialLearner, AdultFinancialAdmin, EventVolunteer, and EventManager.
 ```
-The Location attribute, while not required but is recommended, allows Users to be added to specific organization locations. The location given to a User must be one that already exists in Foundry (retrieved from before, or created and then added to Foundry).
+The Location attribute, which may be required for certain organizations depending on the business rules for their configuration, allows Users to be added to specific organization locations. The location given to a User must be one that already exists in Foundry (retrieved from before, or created and then added to Foundry).
+
 ```c#
 // Assigned to a particular location in your saved list:
 user.Location = locationsList.ElementAt(0);
 ```
-There are other attributes you can add to a user, which are not required: SSO Id, Student Id, Employee Id, Position, First Day, Last Day.
+If the business logic for your integration has logic that associates a Location's Id or its External Location ID to your organization's various locations, then you can set the User's location this way:
+
+```c#
+// Assigned to a particular location in your saved list:
+user.Location = api.GetLocationById("2892");
+```
+or:
+
+```c#
+// Assigned to a particular location in your saved list:
+user.Location = api.GetLocationByExternalId("HQ");
+```
+Note that the above calls does not cause the SDK to make an outgoing API call because locations are retrieved once and then cached within the API's internal logic each time the API is instantiated.
+ 
+There are other attributes you can add to a user, which are not required: SingleSignOnId, StudentId, EmployeeId and others.
+
 ### Adding a user to your organization
 ```c#
 user = foundry.AddUser(user);
 ```
 You need to assign your original user to the AddUser function so that the user is updated with the new UserId, which won't exist until you add it to Foundry. You cannot add a UserId to a user yourself.
+
 ### Retrieving users
 When retrieving users, you can choose to retrieve a single user by their UserId, or retrieve multiple using paging.
+
 #### By UserId
 ```c#
 string UserId = "58c836fd-ebe3-4533-aee4-7a6f1a064de9";
@@ -39,9 +57,10 @@ If the user is not found, then the SDK will respond with a [FoundryException](Fo
 ```c#
 User retrievedUser = foundry.GetUserByEmail("myemail@everfi.com");
 ```
+If the user is not found, then the SDK will respond with a [FoundryException](FoundryException). 
 
 #### Multiple users
-The Foundry API is designed to return 100 users per page. Because of this, you can choose to access the users of your organization in different ways.
+The Foundry API is designed to return at most 100 users per page. Because of this, you can choose to access the users of your organization in different ways.
 To get a specific page of users, you can specify the page number in the method call (Getting the first hundred: page = 1)
 ```c#
 List<User> users = foundry.GetUsers(1);
@@ -72,6 +91,7 @@ while (i < 3 && keepGoing)
 }
 ```
 Once you have gotten the users you want, you can choose to reset the position of the paging by calling `foundry.ResetGetUsers()`. This allows you to reset the position so paging will begin at the beginning if `foundry.GetUsers()` is called again. Otherwise, you can simply continue paging. (Note, after reaching the end of the user list, the API will automatically reset the page.)
+
 #### Searching for users
 You can also use different terms to search for a user, or multiple users. To search with Foundry, you need to create a dictionary holding pairs of SearchTerms and the term (SearchTerms are an Enum that hold values such as FirstName, Email, StudentId, etc.).
 ```c#
@@ -82,6 +102,8 @@ search.Add(SearchTerms.FirstName, "Aman");
 
 myUsers = foundry.GetUsersBySearch(search);
 ```
+If the search finds no users, then the response will be an empty list.
+
 ### Updating an existing user
 ```c#
 // Make some change(s) to the user (ex. user.Email = lastfirst@everfi.com)
