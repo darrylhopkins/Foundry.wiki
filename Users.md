@@ -33,6 +33,13 @@ When retrieving users, you can choose to retrieve a single user by their UserId,
 string UserId = "58c836fd-ebe3-4533-aee4-7a6f1a064de9";
 User retrievedUser = foundry.GetUserById(UserId);
 ```
+If the user is not found, then the SDK will respond with a [FoundryException](FoundryException). 
+
+#### By email
+```c#
+User retrievedUser = foundry.GetUserByEmail("myemail@everfi.com");
+```
+
 #### Multiple users
 The Foundry API is designed to return 100 users per page. Because of this, you can choose to access the users of your organization in different ways.
 To get a specific page of users, you can specify the page number in the method call (Getting the first hundred: page = 1)
