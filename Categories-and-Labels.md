@@ -93,31 +93,3 @@ var user = foundry.GetUserById("4f722024-35d0-4e4b-b439-2304288c3740");
                 Console.WriteLine("Category Name: " +l.CategoryName);
             }
 ```
-### Setting a User’s Label(s)
-When adding a user...
-
-First, create a new user setting information such as their first name, last name, email, and student id. To add a label to a user, call the AddingLabelToUser() method. If a valid label is called, it will be added to the user. If an invalid label is called, it will return null. 
-
-```c#
-string keyId = "934478525";
-var user = new User()
-{
-     Email = "testExample@gmail.com",
-     FirstName = "Fake",
-     LastName = "User",
-     SingleSignOnId = keyId,
-     StudentId = keyId
-};
-Label newLabel = foundry.getLabelByID("203431");
-user.Labels.Add(newLabel);
-```
-When modifying an already created user…
-
-Call the user, using whatever method you’d like. Create a new label using the getLabelByID(), and add that label to the user’s Labels list. To add this label, you must update the user. 
-```c#
-var user = foundry.GetUserById("5fc4a121-126d-4339-b457-8607bf9bb648");
-            Label newLabel = foundry.getLabelByID("238133");
-            user.Labels.Add(newLabel);
-            var update = foundry.UpdateUser(user);
-```
-
