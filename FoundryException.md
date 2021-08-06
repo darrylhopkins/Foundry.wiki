@@ -34,7 +34,7 @@ All properties are `get` only.
 
 **ErrorCode** (int) - corresponds to the http status code in the API response, for example `404` for "Not Found".
 
-**Response** (string) - the raw API response content, if any, for diagnostics if necessary.
+**Response** (string) - the raw API response content, if any, for diagnostics. Expect this to be in JSON text format.
 
 **ErrorMessages** (List<ErrorMessage>) - a list of 0 or more specific `ErrorMessage`s for further information.
 
@@ -42,4 +42,5 @@ All properties are `get` only.
 **ErrorMessage**
 
 **FieldName** (string) - if the request failed because of a specific field, then that field name will be provided.
+
 **Message** (string) - the specific message.
