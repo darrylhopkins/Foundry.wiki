@@ -14,8 +14,10 @@ We have defined a UserType as its own class, holding a user's UserRole, in order
 user.UserTypes.Add(new UserType(UserRole.FacStaffNonSupervisor));
 
 // All possible UserRoles: UndergraduateHE, GraduateHE, NonTraditionalHE, GreekHE, HEAdmin, FacStaffSupervisor, FacStaffNonSupervisor, FacStaffAdmin, CodeConductSupervisor, CodeConductNonSupervisor, CodeConductAdmin, AdultFinancialLearner, AdultFinancialAdmin, EventVolunteer, and EventManager.
-```
-The Location attribute, which may be required for certain organizations depending on the business rules for their configuration, allows Users to be added to specific organization locations. The location given to a User must be one that already exists in Foundry (retrieved from before, or created and then added to Foundry).
+
+#### Setting the User's Location
+
+The [Location](Location) attribute, which may be required for certain organizations depending on the business rules for their configuration, allows Users to be added to specific organization locations. The location given to a User must be one that already exists in Foundry (retrieved from before, or created and then added to Foundry).
 
 ```c#
 // Assigned to a particular location in your saved list:
@@ -35,7 +37,33 @@ Note that the above calls does not cause the SDK to make an outgoing API call be
  
 There are other attributes you can add to a user, which are not required: SingleSignOnId, StudentId, EmployeeId and others.
 
+#### Setting a User's Category Label(s)
+
+A User may have Labels, which are demographic attributes grouped within Categories. These values are unique to each organization in Foundry.
+
+A User has a list of Labels in a property called `Labels`.
+
+You can get, add or remove a user's Labels, and then Add or Update the user.
+
+```C#
+User myUser = new User();
+
+// First, get all the categories and labels
+List<Categories> cats = foundry.GetCategories(true);
+
+// Find the specific Category
+Category myCat = cats.Find(x => x.Name == "Start Year");
+
+// Find the specific Label in the Category:
+Label myLabel = myCat.Labels.Find(y => y.Name == "2021");
+
+// Add that label to the User's Labels myUser.Labels.Add(myLabel);
+```
+
+Be aware that `GetCategories` is an expensive API call, so make this call only once per session, save the results locally, and do not run this method every time you interact with a user.
+
 ### Adding a user to your organization
+
 ```c#
 user = foundry.AddUser(user);
 ```
