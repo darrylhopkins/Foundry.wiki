@@ -24,12 +24,12 @@ user.Location = locationsList.ElementAt(0);
 If the business logic for your integration has logic that associates a Location's Id or its External Location ID to your organization's various locations, then you can set the User's location this way:
 
 ```c#
-user.Location = api.GetLocationById("2892");
+user.Location = foundry.GetLocationById("2892");
 ```
 or:
 
 ```c#
-user.Location = api.GetLocationByExternalId("HQ");
+user.Location = foundry.GetLocationByExternalId("HQ");
 ```
 Note that the above calls does not cause the SDK to make an outgoing API call because locations are retrieved once and then cached within the API's internal logic each time the API is instantiated.
  
