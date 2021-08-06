@@ -30,15 +30,16 @@ In general, when the API responds with a `4XX` or `5XX` status, then the SDK wil
 
 All properties are `get` only.
 
-Message (string) - the error message. In some cases, if the API responded with multiple error messages, then the messages will be concatenated.
+**Message** (string) - the error message. In some cases, if the API responded with multiple error messages, then the messages will be concatenated.
 
-ErrorCode (int) - corresponds to the http status code, for example `404` for "Not Found".
+**ErrorCode** (int) - corresponds to the http status code in the API response, for example `404` for "Not Found".
 
-Response (string) - the raw API response content, if any, for diagnostics if necessary.
+**Response** (string) - the raw API response content, if any, for diagnostics if necessary.
 
-ErrorMessages List<ErrorMessage> - a list of 0 or more specific `ErrorMessage`s for further information.
+**ErrorMessages** (List<ErrorMessage>) - a list of 0 or more specific `ErrorMessage`s for further information.
 
 
-ErrorMessage
-FieldName (string) - if the request failed because of a specific field, then that field name will be provided.
-Message (string) - the specific message.
+**ErrorMessage**
+
+**FieldName** (string) - if the request failed because of a specific field, then that field name will be provided.
+**Message** (string) - the specific message.
