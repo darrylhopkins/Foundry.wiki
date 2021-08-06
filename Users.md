@@ -12,8 +12,8 @@ User user = new User
 We have defined a UserType as its own class, holding a user's UserRole, in order to make it easier to interact with them throughout the API. Here is an example of a **Faculty/Staff Learner** who is a **Nonsupervisor**.
 ```c#
 user.UserTypes.Add(new UserType(UserRole.FacStaffNonSupervisor));
-
 // All possible UserRoles: UndergraduateHE, GraduateHE, NonTraditionalHE, GreekHE, HEAdmin, FacStaffSupervisor, FacStaffNonSupervisor, FacStaffAdmin, CodeConductSupervisor, CodeConductNonSupervisor, CodeConductAdmin, AdultFinancialLearner, AdultFinancialAdmin, EventVolunteer, and EventManager.
+```
 
 #### Setting the User's Location
 
