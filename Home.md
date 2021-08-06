@@ -7,7 +7,7 @@ The Foundry API allows EVERFI partners to manage their organization by adding us
 You can download v1.0.0 of the EVERFI Foundry SDK from [NuGet](https://www.nuget.org/packages/EVERFI/). Currently the SDK works for .NET 4.7.2.
 
 ### Obtaining secrets
-You should get your client id, secret, and endpoint from the Admin Panel. More information can be found in the [public API documentation](https://api.fifoundry.net/v1).
+You should get your client id, secret, and endpoint from the Admin Panel. More information can be found in the [public API documentation](https://documenter.getpostman.com/view/3207949/SVSDPrP7?version=latest#intro).
 
 ### Creating a client
 Once you have obtained your secrets, you can simply create a new instance of the API. The OAuth is taken care of in the backend.
@@ -20,4 +20,4 @@ string endpoint = "";
 
 API foundry = new API(accountSid: client_id, secretKey: client_secret, BaseUrl: endpoint);
 ```
-You can now interact with the API and all of it's functionalities.
+You can now interact with the API and all of its functionalities.
