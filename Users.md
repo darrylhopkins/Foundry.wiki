@@ -39,7 +39,7 @@ There are other attributes you can add to a user, which are not required: Single
 
 #### Setting a User's Category Label(s)
 
-A User may have Labels, which are demographic attributes grouped within Categories. These values are unique to each organization in Foundry.
+A User may have [Labels](Categories-and-Labels), which are demographic attributes grouped within Categories. These values are unique to each organization in Foundry.
 
 A User has a list of Labels in a property called `Labels`.
 
@@ -57,7 +57,8 @@ Category myCat = cats.Find(x => x.Name == "Start Year");
 // Find the specific Label in the Category:
 Label myLabel = myCat.Labels.Find(y => y.Name == "2021");
 
-// Add that label to the User's Labels myUser.Labels.Add(myLabel);
+// Add that label to the User's Labels
+myUser.Labels.Add(myLabel);
 ```
 
 Be aware that `GetCategories` is an expensive API call, so make this call only once per session, save the results locally, and do not run this method every time you interact with a user.
