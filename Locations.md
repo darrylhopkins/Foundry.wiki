@@ -9,11 +9,23 @@ List<Location> locationsList = foundry.GetLocations();
 ```
 This is important because it also saves the valid Organization's Locations in the API.
 #### Getting a location by id
-If you already know the id of a particular location and want to retrieve more information about it, you can simply retrieve it by it's id.
+If you already know the id of a particular location and want to retrieve more information about it, you can simply retrieve it by its id. Expect a FoundryException is the Location cannot be found.
 ```c#
-string locationId = "15751";
-Location loc = foundry.GetLocationById(locationId);
+Location loc = foundry.GetLocationById(15751);
 ```
+#### Getting a location by External Id
+If you already know the id of a particular location and want to retrieve more information about it, you can simply retrieve it by its External Location Id, which is a user-defined field. Expect a [FoundryException](FoundryException) is the Location cannot be found.
+```c#
+Location loc = new Location()
+try
+{
+   foundry.GetLocationById("HQ");
+}
+catch(FoundryException ex)
+{
+   throw new exception(ex.Message);
+}
+
 ### Creating a new location
 When creating a new location, it's important to note that you cannot add the Id property. A location's id is created when it is added to Foundry.
 ```c#
