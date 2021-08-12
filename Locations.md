@@ -19,12 +19,13 @@ If you already know the id of a particular location and want to retrieve more in
 Location loc = new Location()
 try
 {
-   foundry.GetLocationById("HQ");
+   loc = foundry.GetLocationById("HQ");
 }
 catch(FoundryException ex)
 {
    throw new exception(ex.Message);
 }
+```
 
 ### Creating a new location
 When creating a new location, it's important to note that you cannot add the Id property. A location's id is created when it is added to Foundry.
