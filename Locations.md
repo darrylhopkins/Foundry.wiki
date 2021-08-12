@@ -44,15 +44,14 @@ Location NewLocation = new Location
     PostalCode = "20347",
     Country = "United States"
 };
-```
-### Adding a location to your organization 
-Like adding a user to your organization, you need to assign the new location to return value of the AddLocation function in order to update the location with it's location id.
-```c#
-newLocation = foundry.AddLocation(newLocation);
+NewLocation = foundry.AddLocation(newLocation);
 ```
 Once you add the location, the list of available locations in the API will also be updated.
+
 ### Updating an existing location
+
 ```c#
-// Make some change(s) to the user (ex. location.Name = "Test Location (UPDATED)")
-foundry.UpdateLocation(location)
+// Make some change(s) to the Location, for example
+location.Name = "Test Location (UPDATED)";
+foundry.UpdateLocation(location);
 ```
