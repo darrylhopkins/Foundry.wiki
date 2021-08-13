@@ -45,6 +45,9 @@ A User has a list of Labels in a property called `Labels`.
 
 You can get, add or remove a user's Labels, and then Add or Update the user.
 
+Be aware that `GetCategories` is an expensive API call, so make this call only once per session, save the results locally, and do not run this method every time you interact with a user.
+
+
 ```C#
 User myUser = new User();
 
@@ -61,7 +64,41 @@ Label myLabel = myCat.Labels.Find(y => y.Name == "2021");
 myUser.Labels.Add(myLabel);
 ```
 
-Be aware that `GetCategories` is an expensive API call, so make this call only once per session, save the results locally, and do not run this method every time you interact with a user.
+#### Altering Labels for an Existing User
+
+A user may have at most one Label per parent Category. Therefore, if you want to add a Label to a User, you first must remove any other Label in the same Category.
+
+```C#
+{
+   myUser = foundry.GetUserByID("xyz-123");
+
+   // First, get all the categories and labels
+   List<Categories> cats = foundry.GetCategories(true);
+
+   // Find the specific Category
+   Category myCat = cats.Find(x => x.Name == "Department");
+
+   // Find the specific Label in the Category:
+   Label myLabel = myCat.Labels.Find(y => y.Name == "Accounting");
+
+   // check to see if user already has this label
+   if(!myUser.Labels.Contains(myLabel))
+   {
+      // if user already has a Label in the same category, then you must remove the other Label first
+      // because a User may have at most on Label per parent Category:
+      Label otherLabelInSameCategory = myUser.Labels.Find(x => x.CategoryId == myLabel.CategoryId);
+      if(otherLabelInSameCategory != null)
+      {
+         myUser.Labels.Remove(otherLabelInSameCategory);
+      }
+      
+      // add the Label
+      myUser.Labels.Add(myLabel);
+   }
+}
+```
+Alternately, you could remove all the user's Labels and add them back on each update, so long as your integration code "knows" what all the Labels are.
+
 
 ### Adding a user to your organization
 
