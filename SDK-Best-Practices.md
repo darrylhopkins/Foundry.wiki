@@ -128,6 +128,6 @@ public void UpdateEmployee(Employee e)
    myUser.FirstName = e.first_name;
    // update various other fields....
 
-   myUser = api.Update(myUser);
+   api.Update(myUser);
 }
 ```
