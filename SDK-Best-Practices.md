@@ -103,7 +103,7 @@ The following code, a variation of the sample above, does not perform well becau
 
 * It will trigger excessive API calls by instantiating the SDK class over and over
 * It will trigger excessive API calls by running `GetCategories` over and over
-* For mass update sync, `GetUsers' is preferable to `GetUserById` / `GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
+* For mass update sync, `GetUsers` is preferable to `GetUserById` and `GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
 
 ```C#
 public void UpdateEmployees()
