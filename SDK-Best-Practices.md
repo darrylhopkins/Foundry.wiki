@@ -14,7 +14,7 @@ This code illustrates the following best practices:
 
 * Instantiates the API once
 * Retrieves categories once
-* Gets the users via GetUsers() instead of sending an API request to retrieve one user at a time
+* Gets the users via `GetUsers()` instead of sending an API request to retrieve one user at a time
 
 ```c#
 public void UpdateEmployees()
@@ -102,13 +102,12 @@ private List<User> GetUsersToUpdate()
 The following code, a variation of the sample above, does not perform well because:
 
 * It will trigger excessive API calls by instantiating the SDK class over and over
-* It will trigger excessive API calls by running GetCategories over and over
-* For mass update synch, `GetUsers' is preferable to `GetUserById`/`GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
+* It will trigger excessive API calls by running `GetCategories` over and over
+* For mass update sync, `GetUsers' is preferable to `GetUserById` / `GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
 
 ```C#
 public void UpdateEmployees()
 {
-
    List<Employee> employees = MyListOfEmployees();
 
    foreach(Employee in employees)
