@@ -8,22 +8,30 @@ General tips:
 
 ## Code examples
 
-This code is ideal because it instantiates the API once and retrieves categories once.
+Here is a highly simplified program to update users. You will of course need to adapt it to your own needs and implement additional sophistication such as error handling, etc.
+
+This code illustrates the following best practices:
+
+* Instantiates the API once
+* Retrieves categories once
+* Gets the users via GetUsers() instead of sending an API request to retrieve one user at a time
+
 ```c#
 public void UpdateEmployees()
 {
-   API = new API("abc", "123", "https://api.fifoundry.net");
+   API api = new API("abc", "123", "https://api.fifoundry.net");
    List<Categories> cats = api.GetCategories();
 
-   foreach(var employee in employees)
+   List<User> users = GetUsersToUpdate();
+
+   foreach(User u in users)
    {
-      UpdateEmployee(e, API, cats);
+      UpdateEmployee(u, api, cats);
    }
 }
 
-public void UpdateEmployee(Employee employee, Foundry.API api, List<Foundry.Categories> categories)
+public void UpdateEmployee(User myUser, Foundry.API api, List<Foundry.Categories> categories)
 {
-   Foundry.User myUser = api.GetUserById(employee.FoundryID);
    myUser.FirstName = employee.first_name;
    myUser.LastName = employee.last_name;
 
@@ -78,3 +86,45 @@ private void FigureOutUserTypes(Employee e)
    // do something....
 }
 
+/// Returns a list of Foundry users who need to be updated
+/// Retrieve the users via paging through GetUsers and identifying
+/// any users who need to be updated
+private List<User> GetUsersToUpdate()
+{
+   // retrieve the Users who need an update...
+   // you will need to flesh this out..
+   return listOfUsers;
+}
+
+### Bad code sample
+
+The following code, a variation of the sample above, does not perform well because:
+
+* It will trigger excessive API calls by instantiating the SDK class over and over
+* It will trigger excessive API calls by running GetCategories over and over
+* For mass update synch, `GetUsers' is preferable to `GetUserById`/`GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
+
+```C#
+public void UpdateEmployees()
+{
+
+   List<Employee> employees = MyListOfEmployees();
+
+   foreach(Employee in employees)
+   {
+      UpdateEmployee(e);
+   }
+}
+
+public void UpdateEmployee(Employee e)
+{
+   API api = new API("abc", "123", "https://api.fifoundry.net");
+   List<Categories> cats = api.GetCategories();
+
+   User myUser = GetUserById(e.foundry_user_id);
+   myUser.FirstName = e.first_name;
+   // update various other fields....
+
+   myUser = api.Update(myUser);
+}
+```
