@@ -1,12 +1,15 @@
-This page outlines some best practices for using the SDK. The main focus of these best practices is to use the SDK in an efficient manner to minimize unnecessary API calls and avoid rate limit violations. If your request causes a FoundryException.ErrorCode of `429`, this means you have exceeded the rate limit.
+This page outlines some best practices for using the SDK. The main focus of these best practices is to use the SDK in an efficient manner to minimize unnecessary API calls and avoid rate limit violations. If your SDK request causes a `FoundryException.ErrorCode` of `429`, this means you have exceeded the API rate limit.
 
 General tips:
 
-* If your integration routine needs to get [Categories and Labels](Categories-and-Labels), make a single `GetCategories` call to do so, and cache or save those values into your local program. Do not call that method over and over.
 * Avoid instantiating a new [API](API) for every operation. Instead, in your main process, instantiate the API once and pass that API object into any subroutines. The reason for this is that when you instantiate an API, it makes an internal call to `GetLocations` and caches those values internally into object memory, which saves a lot of overhead in making repeated API calls to retrieve Locations. As such, if you instantiate new APIs over and over, then you're sending unnecessary API requests.
+* If your integration routine needs to get [Categories and Labels](Categories-and-Labels), make a single `GetCategories` call to do so, and cache or save those values into your local program. Do not call that method over and over.
+* If you are synching users, then attempt to page through multiple users with `GetUsers` instead of getting a single user per request via `GetUserById` or `GetUserByEmail`.
 * If you still receive `429` errors, then you may need to implement a throttling routine or an exponential backoff. See [Foundry API Response Error 429 “Too Many Requests”](https://resources.everfi.com/help/technical-integrations/api/foundry-api-response-error-429-too-many-requests/) in the EVERFI Foundry knowledgebase for more guidance.
 
 ## Code examples
+
+### Optimized code sample
 
 Here is a highly simplified program to update users. You will of course need to adapt it to your own needs and implement additional sophistication such as error handling, etc.
 
@@ -97,13 +100,13 @@ private List<User> GetUsersToUpdate()
 }
 ```
 
-### Bad code sample
+### Poorly performing code sample
 
 The following code, a variation of the sample above, does not perform well because:
 
-* It will trigger excessive API calls by instantiating the SDK class over and over
-* It will trigger excessive API calls by running `GetCategories` over and over
-* For mass update sync, `GetUsers` is preferable to `GetUserById` and `GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request
+* It will trigger excessive API calls by instantiating the SDK class over and over in the subroutine named `UpdateEmployee`.
+* It will trigger excessive API calls by running `GetCategories` over and over in the subroutine.
+* For a sync of many users, retrieving the users via `GetUsers` is preferable to `GetUserById` and `GetUserByEmail` because you can get up to 100 users per API request, instead of getting only one user per API request.
 
 ```C#
 public void UpdateEmployees()
