@@ -95,6 +95,7 @@ private List<User> GetUsersToUpdate()
    // you will need to flesh this out..
    return listOfUsers;
 }
+```
 
 ### Bad code sample
 
